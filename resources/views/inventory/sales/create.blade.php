@@ -1,4 +1,3 @@
-File: resources/views/inventory/sales/create.blade.php
 @php $classLabel = ['Bebas' => ['Obat Bebas', 'b-green'], 'Bebas Terbatas' => ['Bebas Terbatas', 'b-blue'], 'Keras' => ['Obat Keras', 'b-red'], 'Psikotropika' => ['Psikotropika', 'b-red'], 'Narkotika' => ['Narkotika', 'b-red']]; @endphp
 @extends('layouts.app')
 @section('title', 'Transaksi Penjualan')
@@ -38,6 +37,22 @@ File: resources/views/inventory/sales/create.blade.php
     </div>
     <div class="card">
         <h2>Keranjang Belanja</h2>
+
+        @if (session('error'))
+            <div class="banner banner-warn" style="margin-bottom:10px">{{ session('error') }}</div>
+        @endif
+
+        @if ($errors->any())
+            <div class="banner banner-warn" style="margin-bottom:10px">
+                <strong>Periksa kembali isian Anda:</strong>
+                <ul style="margin:6px 0 0 18px;padding:0">
+                    @foreach ($errors->all() as $err)
+                        <li>{{ $err }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         @forelse ($lines as $l)
             <div class="cartline">
                 <div><strong>{{ $l->name }}</strong><small>{{ $l->qty }} &times; @rupiah($l->price)</small></div>
@@ -63,7 +78,7 @@ File: resources/views/inventory/sales/create.blade.php
                 @endif
                 @error('paid_amount')<div class="error" style="margin-bottom:8px">{{ $message }}</div>@enderror
                 <button class="btn" type="button" style="width:100%;padding:11px" onclick="openModal('payModal')">Proses Transaksi</button>
- 
+
                 {{-- Dialog Konfirmasi Pembayaran (Figma 9.1) --}}
                 <div class="modal" id="payModal" onclick="if (event.target === this) closeModal('payModal')">
                     <div class="modal-box">
@@ -75,8 +90,9 @@ File: resources/views/inventory/sales/create.blade.php
                         <div id="cash-field">
                             <div class="field" style="margin-top:8px">
                                 <label class="req" for="paid_amount">Uang Diterima</label>
-                                <input id="paid_amount" type="number" min="0" name="paid_amount" value="{{ old('paid_amount') }}" placeholder="Rp 0">
+                                <input id="paid_amount" type="number" min="0" step="1" name="paid_amount" value="{{ old('paid_amount') }}" placeholder="Rp 0">
                             </div>
+                            @error('paid_amount')<div class="error" style="margin-top:4px">{{ $message }}</div>@enderror
                             <div class="sumrow">Kembalian <b class="green" id="change">Rp 0</b></div>
                         </div>
                         @if ($hard->isNotEmpty())
@@ -101,17 +117,29 @@ File: resources/views/inventory/sales/create.blade.php
     const total = {{ (int) $total }}, cash = document.getElementById('cash-field');
     if (! cash) return;
     const paid = document.getElementById('paid_amount'), change = document.getElementById('change');
-    const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+    const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const sync = () => {
         const r = document.querySelector('input[name=payment_method]:checked');
-        document.getElementById('payMethod').textContent = r.dataset.label;
-        cash.style.display = r.value === 'cash' ? '' : 'none';
-        paid.required = r.value === 'cash';
-        change.textContent = rp(Math.max((parseInt(paid.value || 0, 10)) - total, 0));
+        if (r) {
+            document.getElementById('payMethod').textContent = r.dataset.label;
+            cash.style.display = r.value === 'cash' ? '' : 'none';
+            paid.required = r.value === 'cash';
+        }
+        const rawPaid = parseInt(paid.value || 0, 10);
+        change.textContent = rp(Math.max(rawPaid - total, 0));
     };
     document.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', sync));
-    paid.addEventListener('input', sync); sync();
-    @if ($errors->has('paid_amount')) openModal('payModal'); @endif
+    paid.addEventListener('input', sync);
+    sync();
+
+    @if ($errors->has('paid_amount'))
+        if (typeof openModal === 'function') {
+            openModal('payModal');
+        } else {
+            const modal = document.getElementById('payModal');
+            if (modal) modal.style.display = 'flex';
+        }
+    @endif
 })();
 </script>
 @endpush

@@ -1,5 +1,9 @@
-File: resources/views/inventory/defecta/table.blade.php   (dipakai bersama halaman serah terima)
-@php $notes = $notes ?? collect(); $actions = $actions ?? false; @endphp
+{{-- File: resources/views/inventory/defecta/table.blade.php (dipakai bersama halaman serah terima) --}}
+@php
+    $defecta = $defecta ?? collect();
+    $notes = $notes ?? collect();
+    $actions = $actions ?? false;
+@endphp
 <table class="table">
     <thead><tr><th>No</th><th>Kode</th><th>Obat</th><th>Satuan</th><th class="right">Stok sistem</th><th class="right">Minimum</th><th class="right">Terjual 7 hari</th><th class="right">Saran pesan</th><th>Supplier terakhir</th><th>Status</th><th>Dicatat</th>@if ($actions)<th class="no-print"></th>@endif</tr></thead>
     @forelse ($defecta as $n => $m)
