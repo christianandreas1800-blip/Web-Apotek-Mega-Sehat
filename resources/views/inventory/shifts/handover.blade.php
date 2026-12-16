@@ -1,4 +1,3 @@
-File: resources/views/inventory/shifts/handover.blade.php
 @extends('layouts.app')
 @section('title', 'Serah Terima Shift')
 @section('crumb', 'Serah Terima')

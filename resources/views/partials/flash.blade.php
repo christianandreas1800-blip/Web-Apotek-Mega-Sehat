@@ -1,5 +1,3 @@
-{{-- Notifikasi sukses dan gagal mengikuti frame "Komponen & State UI" pada Figma. --}}
-
 @php
     $titles = [
         'success' => 'Berhasil',

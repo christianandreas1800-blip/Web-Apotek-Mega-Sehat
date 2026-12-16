@@ -1,4 +1,3 @@
-{{-- File: resources/views/inventory/defecta/table.blade.php (dipakai bersama halaman serah terima) --}}
 @php
     $defecta = $defecta ?? collect();
     $notes = $notes ?? collect();

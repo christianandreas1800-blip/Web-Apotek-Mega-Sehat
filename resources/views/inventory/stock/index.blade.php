@@ -1,4 +1,3 @@
-File: resources/views/inventory/stock/index.blade.php
 @extends('layouts.app')
 @section('title', 'Stok Obat')
 @section('crumb', 'Manajemen Stok')
