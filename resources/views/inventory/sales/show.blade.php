@@ -1,4 +1,3 @@
-File: resources/views/inventory/sales/show.blade.php   (struk; tombol Cetak memakai window.print())
 @extends('layouts.app')
 @section('title', 'Detail Transaksi')
 @section('crumb', 'Riwayat Penjualan › Detail Transaksi')

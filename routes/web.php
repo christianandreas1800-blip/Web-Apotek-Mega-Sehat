@@ -48,8 +48,8 @@ Route::middleware('auth')->group(function () {
     require __DIR__.'/inventory.php';
     require __DIR__.'/insight.php';
 
-    // Placeholder dashboard
-    if (! Route::has('dashboard')) {
-        Route::view('/dashboard', 'placeholder')->name('dashboard');
-    }
+    // // Placeholder dashboard
+    // if (! Route::has('dashboard')) {
+    //     Route::view('/dashboard', 'placeholder')->name('dashboard');
+    // }
 });

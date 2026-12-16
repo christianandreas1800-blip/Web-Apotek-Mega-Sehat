@@ -1,4 +1,3 @@
-File: resources/views/inventory/stock/adjust.blade.php
 @extends('layouts.app')
 @section('title', 'Penyesuaian Stok')
 @section('crumb', 'Manajemen Stok › Detail Stok › Penyesuaian')

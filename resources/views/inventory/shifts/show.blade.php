@@ -1,4 +1,3 @@
-File: resources/views/inventory/shifts/show.blade.php
 @extends('layouts.app')
 @section('title', 'Rekap Shift #'.$shift->id)
 @section('crumb', 'Riwayat Shift › Rekap')

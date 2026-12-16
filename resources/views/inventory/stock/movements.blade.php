@@ -1,4 +1,3 @@
-File: resources/views/inventory/stock/movements.blade.php
 @extends('layouts.app')
 @section('title', 'Riwayat Pergerakan Stok')
 @section('crumb', 'Manajemen Stok › Riwayat Pergerakan')

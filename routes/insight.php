@@ -1,4 +1,3 @@
-File: routes/insight.php
 <?php
  
 use App\Http\Controllers\Api\PromotionApiController;

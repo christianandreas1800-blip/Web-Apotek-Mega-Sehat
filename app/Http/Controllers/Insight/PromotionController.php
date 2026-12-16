@@ -73,8 +73,8 @@ class PromotionController extends Controller
         // Dibuat langsung oleh Admin/Apoteker, jadi tidak perlu persetujuan lagi.
         $promotion = Promotion::create([
             ...$data,
-            'name' => $data['name'] ?: 'Diskon '.$data['discount_percent'].'% '.Medicine::find($data['medicine_id'])->name,
-            'reason' => $data['reason'] ?: 'Dibuat manual',
+            'name' => ($data['name'] ?? null) ?: 'Diskon '.$data['discount_percent'].'% '.Medicine::find($data['medicine_id'])->name,
+            'reason' => ($data['reason'] ?? null) ?: 'Dibuat manual',
             'type' => 'discount',
             'status' => $this->statusFor($data['start_date'], $data['end_date']),
             'approved_by' => $request->user()->id,

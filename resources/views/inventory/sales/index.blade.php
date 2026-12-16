@@ -1,4 +1,3 @@
-File: resources/views/inventory/sales/index.blade.php
 @extends('layouts.app')
 @section('title', 'Riwayat Penjualan')
 @section('crumb', 'Penjualan › Riwayat Penjualan')

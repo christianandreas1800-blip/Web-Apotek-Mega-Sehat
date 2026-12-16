@@ -1,4 +1,3 @@
-File: resources/views/inventory/defecta-notes/index.blade.php
 @extends('layouts.app')
 @section('title', 'Catatan Defecta')
 @section('crumb', 'Buku Defecta › Catatan')
