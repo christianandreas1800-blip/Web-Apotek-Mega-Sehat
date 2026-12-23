@@ -8,6 +8,40 @@
 <form method="POST" action="{{ route('receipts.store', $po) }}" novalidate>
     @csrf
 
+    <style>
+    /* Kolom isian tidak boleh menyempit; jika layar sempit, tabel digeser ke samping (kartu memakai table-wrap). */
+    #rcv {
+        min-width: 980px;
+    }
+
+    #rcv td {
+        vertical-align: middle;
+    }
+
+    #rcv input.rec,
+    #rcv input.dmg {
+        width: 84px;
+        min-width: 84px;
+        padding: 9px 8px;
+        text-align: center;
+    }
+
+    #rcv input[name$="[batch_number]"] {
+        width: 110px;
+        min-width: 110px;
+    }
+
+    #rcv input[type="date"] {
+        width: 150px;
+        min-width: 150px;
+    }
+
+    #rcv input[name$="[diff_reason]"] {
+        width: 170px;
+        min-width: 170px;
+    }
+    </style>
+
     <div class="two-col" style="grid-template-columns:2.4fr 1fr;align-items:start">
         <div class="card table-wrap">
             <h2>Memeriksa Barang</h2>
@@ -17,8 +51,8 @@
                     <tr>
                         <th>Nama Obat</th>
                         <th>Jml PO</th>
-                        <th style="width:78px">Diterima</th>
-                        <th style="width:70px">Rusak</th>
+                        <th>Diterima</th>
+                        <th>Rusak</th>
                         <th>Layak</th>
                         <th>No. Batch</th>
                         <th>Kedaluwarsa</th>
