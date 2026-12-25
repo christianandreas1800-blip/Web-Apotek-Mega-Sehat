@@ -73,8 +73,8 @@ class PromotionController extends Controller
         // Dibuat langsung oleh Admin/Apoteker, jadi tidak perlu persetujuan lagi.
         $promotion = Promotion::create([
             ...$data,
-            'name' => ($data['name'] ?? null) ?: 'Diskon '.$data['discount_percent'].'% '.Medicine::find($data['medicine_id'])->name,
-            'reason' => ($data['reason'] ?? null) ?: 'Dibuat manual',
+            'name' => ($data['name'] ?? null) ?: 'Promosi '.$data['medicine_id'],
+            'reason' => ($data['reason'] ?? null) ?: 'Promosi manual',
             'type' => 'discount',
             'status' => $this->statusFor($data['start_date'], $data['end_date']),
             'approved_by' => $request->user()->id,
@@ -102,8 +102,8 @@ class PromotionController extends Controller
  
         $promotion->update([
             ...$data,
-            'name' => $data['name'] ?: $promotion->name,
-            'reason' => $data['reason'] ?: $promotion->reason,
+            'name' => ($data['name'] ?? null) ?: $promotion->name,
+            'reason' => ($data['reason'] ?? null) ?: $promotion->reason,
             // Rekomendasi dan pengajuan tetap menunggu keputusan; promosi yang sudah disetujui mengikuti tanggal barunya.
             'status' => in_array($promotion->status, ['recommended', 'pending'], true) ? $promotion->status : $this->statusFor($data['start_date'], $data['end_date']),
         ]);

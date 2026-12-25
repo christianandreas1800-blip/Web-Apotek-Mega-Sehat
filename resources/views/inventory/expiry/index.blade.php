@@ -1,5 +1,4 @@
-File: resources/views/inventory/expiry/index.blade.php
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('title', 'Monitoring Obat Kedaluwarsa')
 @section('crumb', 'Monitoring Kedaluwarsa')
 @section('subtitle', 'Pantau obat yang mendekati masa kedaluwarsa')
