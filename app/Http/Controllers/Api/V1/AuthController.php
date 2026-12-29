@@ -25,7 +25,10 @@ class AuthController extends Controller
         if (! $user || ! Hash::check($request->input('password'), $user->password)) {
             return response()->json([
                 'message' => 'Username/email atau password salah.',
-            ], 401);
+                'errors' => [
+                    'login' => ['Username/email atau password salah.'],
+                ],
+            ], 422);
         }
 
         if ($user->status !== 'active') {
